@@ -1,7 +1,7 @@
 {
   "name": "MyFinance 智能财务助手",
   "short_name": "MyFinance",
-  "description": "手机优先的多账户个人财务助手，数据保存在你的 Supabase 账户中。",
+  "description": "手机优先的个人财务助手：非校园卡与校园卡两个账户，数据保存在你的 Supabase 账户中。",
   "lang": "zh-CN",
   "id": "./index.html",
   "start_url": "./index.html",
