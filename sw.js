@@ -3,7 +3,8 @@
  * and always stay on the network, so private financial data is never written to
  * the service-worker caches.
  */
-const CACHE = 'myfinance-shell-v8'
+const CACHE = 'myfinance-shell-v9'
+const CACHE_PREFIX = 'myfinance-shell-'
 const CORE = [
   './index.html',
   './manifest.webmanifest',
@@ -21,11 +22,21 @@ self.addEventListener('install', (event) => {
 })
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim()),
-  )
+  event.waitUntil((async () => {
+    const keys = await caches.keys()
+    const previousShellCaches = keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE)
+    await Promise.all(previousShellCaches.map((key) => caches.delete(key)))
+    await self.clients.claim()
+    if (previousShellCaches.length === 0) return
+    // The old v8 shell has no "controllerchange" listener. Navigate open
+    // windows once after replacing an older shell so a long-lived installed
+    // PWA cannot stay stuck on the previous page and assets.
+    const windowClients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true })
+    await Promise.all(windowClients.map((client) => {
+      if (!client.url.startsWith(self.registration.scope)) return Promise.resolve()
+      return client.navigate(client.url).catch(() => undefined)
+    }))
+  })())
 })
 
 self.addEventListener('fetch', (event) => {
