@@ -3,7 +3,7 @@
  * and always stay on the network, so private financial data is never written to
  * the service-worker caches.
  */
-const CACHE = 'myfinance-shell-v14'
+const CACHE = 'myfinance-shell-v15'
 const CACHE_PREFIX = 'myfinance-shell-'
 const CORE = [
   './index.html',
