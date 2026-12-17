@@ -3,7 +3,7 @@
  * and always stay on the network, so private financial data is never written to
  * the service-worker caches.
  */
-const CACHE = 'myfinance-shell-v15'
+const CACHE = 'myfinance-shell-v16'
 const CACHE_PREFIX = 'myfinance-shell-'
 const CORE = [
   './index.html',
@@ -11,6 +11,12 @@ const CORE = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
+  './icons/apps/alipay.png',
+  './icons/apps/wechat.png',
+  './icons/apps/icbc.png',
+  './icons/apps/abc.png',
+  './guide/ios-share-shortcut.webp',
+  './guide/ios-automation-entry.webp',
 ]
 
 self.addEventListener('install', (event) => {
